@@ -1,52 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Naruto Jutsu Trainer - Menu</title>
-    <style>
-        body {
-            background-color: black;
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding-top: 100px;
-        }
-        .button {
-            background-color: #ff9800;
-            border: none;
-            padding: 20px 40px;
-            margin: 20px;
-            border-radius: 15px;
-            font-size: 24px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        .button:hover {
-            background-color: #ffa726;
-            box-shadow: 0 0 15px #ff9800;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NARUTOVERSE - Jutsu Trainer</title>
+
+  <!-- Import your existing CSS correctly -->
+  <link rel="stylesheet" href="C:/Users/Ramy Gharbi/Desktop/codeitup/NARUTO/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #000000 0%, #111111 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trainer-title {
+      font-size: 4rem;
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 2px #FFA500;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 50px;
+      text-shadow: 0 0 15px rgba(255, 165, 0, 0.3);
+    }
+
+    .btn-ninja {
+      background-color: rgba(255, 165, 0, 0.15);
+      border: 2px solid #FFA500;
+      color: #FFA500;
+      padding: 15px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      margin: 15px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 250px;
+    }
+
+    .btn-ninja:hover {
+      background-color: rgba(255, 165, 0, 0.4);
+      transform: scale(1.05);
+      color: #fff;
+    }
+  </style>
 </head>
+
 <body>
 
-<h1>🔥 Naruto Jutsu Trainer 🔥</h1>
+  <div class="trainer-title">Naruto Jutsu Trainer</div>
 
-<button class="button" onclick="setMode('free')">Free Practice Mode</button>
-<br>
-<button class="button" onclick="setMode('learn')">Learning Mode</button>
-<br>
-<button class="button" onclick="setMode('mastery')">Mastery Mode 🏆</button>
-<br>
-<button class="button" onclick="setMode('time_attack')">Time Attack Mode ⏱️</button>
-<br>
-<a href="/stats"><button class="button">View Training Stats 📈</button></a>
+  <button class="btn-ninja" onclick="setMode('free')">Free Practice Mode</button>
+  <button class="btn-ninja" onclick="setMode('learn')">Learning Mode</button>
+  <button class="btn-ninja" onclick="setMode('mastery')">Mastery Mode 🏆</button>
+  <button class="btn-ninja" onclick="setMode('time_attack')">Time Attack Mode ⏱️</button>
+  <a href="/stats" class="btn-ninja">View Training Stats 📈</a>
 
-<script>
+  <script>
     function setMode(mode) {
-        fetch(`/set_mode/${mode}`, { method: 'POST' })
-            .then(() => window.location.href = "/");
+      fetch(`/set_mode/${mode}`, { method: 'POST' })
+        .then(() => window.location.href = "/");
     }
-</script>
+  </script>
 
 </body>
 </html>

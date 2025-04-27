@@ -1,58 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Naruto Trainer Stats</title>
-    <style>
-        body {
-            background-color: black;
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding-top: 50px;
-        }
-        table {
-            margin: auto;
-            font-size: 20px;
-            border-collapse: collapse;
-        }
-        td, th {
-            border: 1px solid white;
-            padding: 10px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>NARUTOVERSE - Ninja Progress</title>
+
+  <!-- Import your existing CSS -->
+  <link rel="stylesheet" href="C:/Users/Ramy Gharbi/Desktop/codeitup/NARUTO/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #000000 0%, #111111 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .trainer-title {
+      font-size: 3rem;
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 2px #FFA500;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 30px;
+      text-shadow: 0 0 15px rgba(255, 165, 0, 0.3);
+    }
+
+    table {
+      width: 90%;
+      max-width: 1000px;
+      margin: 30px auto;
+      border-collapse: collapse;
+      background-color: rgba(0, 0, 0, 0.6);
+      border: 2px solid #FFA500;
+      box-shadow: 0 0 20px rgba(255, 165, 0, 0.2);
+    }
+
+    th, td {
+      border: 1px solid #FFA500;
+      padding: 15px;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+    th {
+      background-color: rgba(255, 165, 0, 0.2);
+      color: #FFA500;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    td {
+      color: #fff;
+      background-color: rgba(255, 165, 0, 0.05);
+    }
+
+    .btn-ninja {
+      background-color: rgba(255, 165, 0, 0.15);
+      border: 2px solid #FFA500;
+      color: #FFA500;
+      padding: 15px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      margin: 30px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 250px;
+    }
+
+    .btn-ninja:hover {
+      background-color: rgba(255, 165, 0, 0.4);
+      transform: scale(1.05);
+      color: #fff;
+    }
+  </style>
 </head>
+
 <body>
 
-<h1>📈 Your Ninja Progress 📈</h1>
+  <div class="trainer-title">📈 Your Ninja Progress 📈</div>
 
-<table>
+  <table>
     <tr>
-        <th>Jutsu</th>
-        <th>Successes</th>
-        <th>Failures</th>
-        <th>Average Time (sec)</th>
-        <th>Mastery Level</th>
+      <th>Jutsu</th>
+      <th>Successes</th>
+      <th>Failures</th>
+      <th>Average Time (sec)</th>
+      <th>Mastery Level</th>
     </tr>
     {% for jutsu, data in stats.items() %}
     <tr>
-        <td>{{ jutsu }}</td>
-        <td>{{ data.success }}</td>
-        <td>{{ data.failures }}</td>
-        <td>
-            {% if data.times %}
-                {{ "%.2f"|format(data.times|sum / data.times|length) }}
-            {% else %}
-                -
-            {% endif %}
-        </td>
-        <td>{{ data.mastery }}</td>
+      <td>{{ jutsu }}</td>
+      <td>{{ data.success }}</td>
+      <td>{{ data.failures }}</td>
+      <td>
+        {% if data.times %}
+          {{ "%.2f"|format(data.times|sum / data.times|length) }}
+        {% else %}
+          -
+        {% endif %}
+      </td>
+      <td>{{ data.mastery }}</td>
     </tr>
     {% endfor %}
-</table>
+  </table>
 
-<br>
-<a href="/menu" style="color: orange; font-size: 24px;">⬅️ Back to Menu</a>
+  <a href="/menu" class="btn-ninja">⬅️ Back to Menu</a>
 
 </body>
 </html>

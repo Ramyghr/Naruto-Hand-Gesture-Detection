@@ -18,12 +18,13 @@
         "mastery": "Master"
     },
     "Body Flicker Jutsu": {
-        "success": 2,
+        "success": 3,
         "failures": 4,
         "times": [
             4.774044513702393,
-            3.702298641204834
+            3.702298641204834,
+            4.766372442245483
         ],
-        "mastery": "Novice"
+        "mastery": "Intermediate"
     }
 }
