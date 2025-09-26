@@ -73,7 +73,7 @@
   <button class="btn-ninja" onclick="setMode('mastery')">Mastery Mode 🏆</button>
   <button class="btn-ninja" onclick="setMode('time_attack')">Time Attack Mode ⏱️</button>
   <a href="/stats" class="btn-ninja">View Training Stats 📈</a>
-
+  <a href="http://localhost:8000/index.html" class="btn-ninja">Return to Home 🏠</a>
   <script>
     function setMode(mode) {
       fetch(`/set_mode/${mode}`, { method: 'POST' })

@@ -58,7 +58,7 @@ last_detected_label = None
 label_start_time = None
 pause_start_time = None
 result_message = ""
-result_color = (255, 255, 255)
+result_color = (255, 165, 0)
 start_time = None
 elapsed_time = None
 JUTSU_BOXES = {}
@@ -162,7 +162,7 @@ def gen_frames():
             if elapsed_time is not None and mode != "time_attack":
                 timer_text = f"Time: {elapsed_time:.2f} sec"
                 cv2.putText(frame, timer_text, (text_x, text_y + 60),
-                            cv2.FONT_HERSHEY_SIMPLEX, 1.0, (255, 255, 0), 3)
+                            cv2.FONT_HERSHEY_SIMPLEX, 1.0, (255, 165, 0), 3)
 
             if elapsed > 2.5:
                 phase = "selecting" if mode in ["learn", "mastery"] else "free"
@@ -177,9 +177,9 @@ def gen_frames():
                 # Draw box and label
                 cv2.rectangle(frame, (JUTSU_BOXES[jutsu][0], JUTSU_BOXES[jutsu][1]),
                               (JUTSU_BOXES[jutsu][2], JUTSU_BOXES[jutsu][3]),
-                              (255, 0, 0), 2)
+                              (255, 165, 0), 2)
                 cv2.putText(frame, jutsu, (JUTSU_BOXES[jutsu][0] + 5, JUTSU_BOXES[jutsu][1] + 30),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 0), 2)
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 165, 0), 2)
 
             results = hands.process(frame_rgb)
             if results.multi_hand_landmarks:
@@ -189,7 +189,7 @@ def gen_frames():
                     cx = int(sum(x_list) / len(x_list) * frame.shape[1])
                     cy = int(sum(y_list) / len(y_list) * frame.shape[0])
 
-                    cv2.circle(frame, (cx, cy), 10, (255, 100, 0), -1)
+                    cv2.circle(frame, (cx, cy), 10, (255, 165, 0), -1)
 
                     for jutsu_name, box in JUTSU_BOXES.items():
                         if inside_box(cx, cy, box):
@@ -219,9 +219,9 @@ def gen_frames():
                     x1, y1, x2, y2 = map(int, xyxy)
                     label = model.names[int(cls)]
 
-                    cv2.rectangle(frame, (x1, y1), (x2, y2), (0, 255, 0), 2)
+                    cv2.rectangle(frame, (x1, y1), (x2, y2), (255, 165, 0), 2)
                     cv2.putText(frame, label, (x1, y1-10),
-                                cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 165, 0), 2)
 
                     if phase == "free":
                         save_gesture_to_json(label)
@@ -260,7 +260,7 @@ def gen_frames():
         for gesture, ts in list(detected_gestures):
             if current_time - ts <= gesture_display_time:
                 cv2.putText(frame, f"{gesture}", (10, y_offset),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 165, 0), 2)
                 y_offset -= 30
 
         # Draw Required Signs Top Right
@@ -268,7 +268,7 @@ def gen_frames():
             y_offset = 30
             for idx, sign in enumerate(expected_sequence):
                 cv2.putText(frame, f"{idx+1}: {sign}", (frame.shape[1]-300, y_offset),
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 0), 2)
+                            cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 165, 0), 2)
                 y_offset += 30
 
         # Draw Time Attack Stats
@@ -276,7 +276,7 @@ def gen_frames():
             remaining = max(0, TIME_ATTACK_DURATION - (current_time - time_attack_start))
             timer_text = f"Time Left: {remaining:.1f}s | Gestures Done: {gestures_done}"
             cv2.putText(frame, timer_text, (20, 40),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 255), 2)
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 165, 0), 2)
 
         ret, buffer = cv2.imencode('.jpg', frame)
         frame_bytes = buffer.tobytes()

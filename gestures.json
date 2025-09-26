@@ -1,46 +1,34 @@
 [
     {
-        "gesture": "Serpent",
-        "timestamp": 1745734557.703634
-    },
-    {
-        "gesture": "Horse",
-        "timestamp": 1745734557.8374276
+        "gesture": "Boar",
+        "timestamp": 1745768445.1784341
     },
     {
         "gesture": "Boar",
-        "timestamp": 1745734558.8432474
-    },
-    {
-        "gesture": "Bird",
-        "timestamp": 1745734559.6321285
-    },
-    {
-        "gesture": "Bird",
-        "timestamp": 1745734559.6941607
-    },
-    {
-        "gesture": "Rat",
-        "timestamp": 1745734563.9698665
-    },
-    {
-        "gesture": "Rat",
-        "timestamp": 1745734564.1011024
-    },
-    {
-        "gesture": "Rat",
-        "timestamp": 1745734565.7230382
-    },
-    {
-        "gesture": "Boar",
-        "timestamp": 1745734567.105876
+        "timestamp": 1745768445.280955
     },
     {
         "gesture": "Serpent",
-        "timestamp": 1745735030.9909234
+        "timestamp": 1745768445.5212219
     },
     {
         "gesture": "Serpent",
-        "timestamp": 1745735056.088533
+        "timestamp": 1745768445.5985625
+    },
+    {
+        "gesture": "Serpent",
+        "timestamp": 1745768445.674246
+    },
+    {
+        "gesture": "Serpent",
+        "timestamp": 1745768445.740819
+    },
+    {
+        "gesture": "Serpent",
+        "timestamp": 1745768445.8038528
+    },
+    {
+        "gesture": "Serpent",
+        "timestamp": 1745768445.8650744
     }
 ]
